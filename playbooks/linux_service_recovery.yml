@@ -30,6 +30,15 @@
       register: log_check
       changed_when: false
 
+    - name: Check web service post-recovery
+      ansible.builtin.shell: |
+        CODE=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/health 2>/dev/null) && \
+        TIME=$(curl -s -o /dev/null -w "%{time_total}" http://localhost:8080/health 2>/dev/null) && \
+        echo "HTTP $CODE in ${TIME}s" || echo "unreachable"
+      register: web_after
+      changed_when: false
+      ignore_errors: true
+
     - name: Report recovery result
       ansible.builtin.debug:
         msg: |
@@ -50,3 +59,4 @@
           status_before: "{{ status_before.stdout | trim }}"
           status_after: "{{ status_after.stdout | trim }}"
           recovery_status: "{{ 'SUCCESS' if status_after.stdout | trim == 'active' else 'FAILED' }}"
+          web_check_after: "{{ web_after.stdout | default('not checked') | trim }}"
