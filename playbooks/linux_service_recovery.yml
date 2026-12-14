@@ -60,3 +60,16 @@
           status_after: "{{ status_after.stdout | trim }}"
           recovery_status: "{{ 'SUCCESS' if status_after.stdout | trim == 'active' else 'FAILED' }}"
           web_check_after: "{{ web_after.stdout | default('not checked') | trim }}"
+          disk_before: "{{ status_before.stdout | trim }}"
+          disk_after: "{{ status_after.stdout | trim }}"
+          mb_freed: "0"
+          large_files_removed: "0"
+          disk_errors_remaining: "0"
+          remediation_summary: >-
+            Service Restoration:
+
+            - Service: ops-monitor ({{ status_before.stdout | trim }} → {{ status_after.stdout | trim }})
+
+            - API Health Check: {{ web_after.stdout | default('not checked') | trim }}
+
+            - Recovery Status: {{ 'SUCCESS' if status_after.stdout | trim == 'active' else 'FAILED' }}

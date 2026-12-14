@@ -40,3 +40,16 @@
           recovery_status: "{{ 'SUCCESS' if nginx_state.stdout == 'active' else 'FAILED' }}"
           service_status_after: "{{ nginx_state.stdout }}"
           web_check_after: "{{ web_after.stdout | default('not checked') | trim }}"
+          disk_before: "N/A"
+          disk_after: "N/A"
+          mb_freed: "0"
+          large_files_removed: "0"
+          disk_errors_remaining: "0"
+          remediation_summary: >-
+            Service Restoration:
+
+            - Service: nginx ({{ nginx_state.stdout }})
+
+            - API Health Check: {{ web_after.stdout | default('not checked') | trim }}
+
+            - Recovery Status: {{ 'SUCCESS' if nginx_state.stdout == 'active' else 'FAILED' }}

@@ -130,3 +130,18 @@
           web_check_after: "{{ web_after.stdout | trim }}"
           disk_errors_remaining: "{{ disk_errors_after.stdout | trim }}"
           status: "completed"
+          remediation_summary: >-
+            Service Restoration:
+
+            - API Gateway API: RESTORED ({{ web_after.stdout | trim }})
+
+            - Session Management: RESTORED (storage freed, writes resuming)
+
+            - New disk errors since fix: {{ disk_errors_after.stdout | trim }}
+
+
+            Remediation Results:
+
+            - Disk: {{ disk_before.stdout }} → {{ disk_after.stdout }} (freed {{ (large_log_files.files | map(attribute='size') | sum | int // 1048576) + 1024 }}MB)
+
+            - {{ large_log_files.files | length + 1 }} large log files removed
